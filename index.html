@@ -40,24 +40,24 @@ i{position:fixed;top:-16px;width:10px;height:14px;pointer-events:none;animation:
 @keyframes bang{50%{transform:rotate(-28deg)}}
 @keyframes hop{12%,30%{transform:translateY(-6px) rotate(-4deg)}0%,20%,38%,100%{transform:none}}
 @keyframes blink{0%,92%,98%,100%{transform:none}95%{transform:scaleY(.07)}}
-@media(max-width:600px){body{padding:10px 10px 20px;font-size:17px}header{margin:4px 4px 13px}.logo{font-size:clamp(25px,7.9vw,38px)}#pic{height:min(79vw,40svh);min-height:236px}#file{font-size:13px;top:7px;padding:1px 12px}section{padding:25px 12px 18px}.who{font-size:14px;top:-18px}footer{flex-direction:column;gap:11px}footer button{max-width:none;padding:8px}#mute{width:38px;height:38px}#clock{font-size:14px}article{box-shadow:3px 5px}p{margin-bottom:12px}}
+@media(max-width:600px){body{padding:10px 10px 20px;font-size:17px}header{margin:4px 4px 13px}.logo{font-size:clamp(20px,6.3vw,35px)}#pic{height:min(79vw,40svh);min-height:236px}#file{font-size:13px;top:7px;padding:1px 12px}section{padding:25px 12px 18px}.who{font-size:14px;top:-18px}footer{flex-direction:column;gap:11px}footer button{max-width:none;padding:8px}#mute{width:38px;height:38px}#clock{font-size:14px}article{box-shadow:3px 5px}p{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){*,#head,.arm,.prop,.blink,.f,.off .s{animation:none!important}i{display:none}}
 .greeting h1{color:#bd293d}
 </style>
-<main><header><div class=logo>محكمة <em>آسية!</em></div><span id=clock></span><button id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 30 30" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round"><path d="M3 12h5l8-7v20l-8-7H3Z" fill="currentColor"/><path class="waves" d="M21 10q4 5 0 10M25 6q7 9 0 18"/><path class="cross" d="M21 11l7 8m0-8-7 8"/></svg></button></header>
+<main><header><div class=logo>محكمة <em>عيد الميلاد</em></div><span id=clock></span><button id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 30 30" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round"><path d="M3 12h5l8-7v20l-8-7H3Z" fill="currentColor"/><path class="waves" d="M21 10q4 5 0 10M25 6q7 9 0 18"/><path class="cross" d="M21 11l7 8m0-8-7 8"/></svg></button></header>
 <article><div id="pic"></div><span id="file"></span><div id="quip" role="status"></div><div id="scene" aria-live="polite"></div></article></main>
 <script>{
 const cases=[
-{ex:'alarm',q:'هو إنتِ ظبّطتي نومك ولا المنبّه؟',d:'المنبّه بيقول إنك كل ما يرنّ بتدوسيله غفوة وإنتِ مغمّضة. اتعلّمتي الحركة دي فين؟',a:[
+{ex:'alarm',q:'«هظبط نومي»',d:'المنبّه بيقول إنك كل ما يرنّ بتدوسيله غفوة وإنتِ مغمّضة. اتعلّمتي الحركة دي فين؟',a:[
   ['دي ذاكرة عضلية','يُستدعى صباع آسية للتحقيق، ويُخلى سبيل باقي آسية لحد ما تفوق.','happy'],
   ['أصل صوته بقى جزء من الحلم','يعني الراجل كان بيشتغل في الحلم كمان؟ ادّيله يومين إجازة يا آسية.','shock']]},
-{ex:'laptop',q:'طب بصّيتي وراكي يا آسية؟',d:'محمود بيحلف إنه سمعك بتقولي «هبطل استعباط وهبدأ أشوف اللي ورايا». أول ما لفّيتي، لقيتي إيه؟',a:[
+{ex:'laptop',q:'اختفاء «اللي ورايا»',d:'محمود بيحلف إنه سمعك بتقولي «هبطل استعباط وهبدأ أشوف اللي ورايا». أول ما لفّيتي، لقيتي إيه؟',a:[
   ['اللابتوب مفتوح على أنمي','المحكمة بتقرّ إنك فعلًا شوفتي اللي وراكي. غلطة محمود إنه ماحدّدش.','happy'],
   ['الرواية على المخدة','تُستدعى المخدة للشهادة. سامعين صوت عياط من برّه.','squint']]},
-{ex:'skip',q:'هي الحلقة دي كام حلقة؟',d:'زرار «تخطّي المقدمة» بيقول إنك دوستي عليه ١٢ مرة في نفس القعدة.',a:[
+{ex:'skip',q:'حلقة واحدة بس',d:'زرار «تخطّي المقدمة» بيقول إنك دوستي عليه ١٢ مرة في نفس القعدة.',a:[
   ['الحلقة خلصت في حتة مهمة!','المستشار اتفرّج على آخر دقيقتين للتأكد، وبيطلب تأجيل الجلسة لحد ما يخلّص الموسم.','shock'],
   ['التشغيل التلقائي هو السبب','طب ومين اللي ضغط «أيوه، لسه بتفرّج» يا آسية؟','squint']]},
-{ex:'book',q:'نمتي عند أنهي صفحة؟',d:'الرواية بتقول إنك حطيتي علامة عند صفحة ٣٠ عشان تنامي. لقينا العلامة مكانها، وإنتِ فين؟',a:[
+{ex:'book',q:'فصل أخير قبل النوم',d:'الرواية بتقول إنك حطيتي علامة عند صفحة ٣٠ عشان تنامي. لقينا العلامة مكانها، وإنتِ فين؟',a:[
   ['في صفحة ٣١٠','واضح إن العلامة هي اللي نامت.','happy'],
   ['بدوّر على الجزء التاني','المحكمة عندها سؤال واحد قبل الحكم: البطل رجع ولا لأ؟','shock']]}
 ];
@@ -145,32 +145,26 @@ function draw(who,pic,title,desc,...btn){
  e.className=cur==="start"?"greeting":"";e.innerHTML=`<div class="who">${who}</div><h1>${title}</h1>${desc[0]=='<'?desc:'<p>'+desc+'</p>'}<footer></footer>`;
  btn.forEach(([t,to,c])=>{const b=document.createElement('button');b.textContent=t;b.className=c||'';b.onclick=()=>{knock();go(to)};e.lastElementChild.append(b)});$('scene').replaceChildren(e)}
 const views={
-start:()=>draw(J,court('squint','file','sun'),'صباح الخير يا آسية!','نورتي المحكمة. إحنا هنا من ٧ الصبح، والمنبّه من ساعتها بيقول «هي قالت خمس دقايق وراجعة». دوسي عليه كده، يمكن يصدّق إنك صحيتي.',['خلاص يا جماعة، صحيت أهو','q0'],['خمس دقايق كمان','run','small']),
+start:()=>draw(J,court('squint','file','sun'),'تم استدعاؤك للتحقيق!','صباح الخير يا آسية! نورتي المحكمة. إحنا هنا من ٧ الصبح، والمنبّه من ساعتها بيقول «هي قالت خمس دقايق وراجعة». دوسي عليه كده، يمكن يصدّق إنك صحيتي.',['خلاص يا جماعة، صحيت أهو','q0'],['خمس دقايق كمان','run','small']),
 run:()=>draw(J,court('shock','file','sun'),'خمس دقايق بتوقيت مين؟','ماشي يا آسية. بس محمود سأل من شوية «هو لازم نستناها عشان نقطع التورتة؟» وأنا بصراحة قلتله لأ.',['شيلوا الشوكة من إيده!','q0']),
-pillow:()=>draw('المخدة',court('shock','pillow','dusk'),'أنا مخدّة يا آسية، مش منديل!','«كل ما حد يزعل تقوله: خد مناديل، امسح دموعك. وأول ما البطل يحصله حاجة، تنسى المناديل وتمسح دموعها فيّا أنا!»',['خدي مناديل، امسحي دموعك','p0'],['المناديل كانت بعيدة!','p1']),
-p0:()=>draw('المخدة',court('happy','smile','dusk'),'هو المنديل ده ليا أنا؟','«طول عمري بسمعها بتتقال لغيري.» المخدة مسحت دموعها، وسحبت الشكوى، وطالبة ليلة نوم كاملة تعويض.',['طب إيه الحكم؟','end']),
+pillow:()=>draw('المخدة',court('shock','pillow','dusk'),'المخدة عايزة تتكلم','«كل ما حد يزعل تقوله: خد مناديل، امسح دموعك. وأول ما البطل يحصله حاجة، تنسى المناديل وتمسح دموعها فيّا أنا!»',['خدي مناديل، امسحي دموعك','p0'],['المناديل كانت بعيدة!','p1']),
+p0:()=>draw('المخدة',court('happy','smile','dusk'),'المخدة سامحتك','«طول عمري بسمعها بتتقال لغيري.» المخدة مسحت دموعها، وسحبت الشكوى، وطالبة ليلة نوم كاملة تعويض.',['طب إيه الحكم؟','end']),
 p1:()=>draw(J,court('squint','tissue','dusk'),'طب نجيب المسطرة؟','علبة المناديل كانت على بُعد ٢٠ سم. بس القاضي نفسه عيّط على البطل، فهنعدّيها. حد يناوله منديل.',['خد مناديل، امسح دموعك','p2']),
 p2:()=>draw(J,court('happy','tissue','dusk'),'أنا بس دخلت شعرة في عيني…','دي أول مرة متهمة تواسي المحكمة. يُكتب في المحضر: قلبها أبيض زي المنديل.',['طب إيه الحكم؟','end']),
-end:()=>{rain();draw(J,court('happy','free','sun'),'براءة… وفطارك تورتة!','المنبّه سحب البلاغ. بيقول «أنا كل اللي كنت عايزه إنها تصحى، أهو صحيت». والمحكمة قررت إن أول حتة تورتة ليكي. يا محمود، سيب الشوكة!',['هاتوا الفطار بقى!','cake'])},
-cake:()=>{draw(J,cake(),'اتمنّي حاجة بينك وبين نفسك','<p id="left">دوسي على الشمع واحدة واحدة تطفيه.</p>');let n=0;
+end:()=>{rain();draw(J,court('happy','free','sun'),'براءة من كل التهم!','المنبّه سحب البلاغ. بيقول «أنا كل اللي كنت عايزه إنها تصحى، أهو صحيت». والمحكمة قررت إن أول حتة تورتة ليكي. يا محمود، سيب الشوكة!',['هاتوا الفطار بقى!','cake'])},
+cake:()=>{draw(J,cake(),'اتمنّي أمنية','<p id="left">دوسي على الشمع واحدة واحدة تطفيه.</p>');let n=0;
   document.querySelectorAll('.fl').forEach(f=>{const off=()=>{if(f.classList.contains('off'))return;f.classList.add('off');f.setAttribute('aria-label','شمعة مطفية');tone([523,587,659,784,1047][n],0,.45);n++;
     $('left').textContent=['','لسه ٤. الأمنية سر، حتى على المحكمة.','لسه ٣. قطقوط عينه على الكريمة.','لسه ٢. قرّبنا.','آخر واحدة!','اتسجّلت الأمنية في المحضر.'][n];
     if(n==5){[523,659,784,1047].forEach((q,j)=>tone(q,.35+j*.13,.5));setTimeout(()=>cur=='cake'&&go('letter'),1500)}};
     f.onclick=()=>{off();f.blur()};f.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();off()}}})},
 letter:()=>{rain();draw('محمود',court('happy','mail','sun'),'كل سنة وإنتِ طيبة يا آسية ❤️',`<p>${letter}</p>`,['إعادة المحاكمة','start','small'])},
 };
-const reactions=[
- ['هاتوا الصباع اللي عمل كده!','حتى في الحلم مفيش إجازة؟'],
- ['عندها حق يا محمود!','حد ينادي المخدّة!'],
- ['طب شغّلي اللي بعدها كده…','والريموت كان مع مين؟'],
- ['٢٨٠ صفحة وإنتِ بتنعسي؟','استني، من غير حرق!']
-];
 cases.forEach((c,i)=>{const k=['sun','sun','dusk','dusk'][i];
   views['q'+i]=()=>draw(J,court(i%2?'calm':'squint',c.ex,k),c.q,c.d,...c.a.map((a,j)=>[a[0],`r${i}${j}`]));
-  c.a.forEach((a,j)=>views[`r${i}${j}`]=()=>draw(J,court(a[2],c.ex,k),reactions[i][j],a[1],i<3?['وإيه كمان؟','q'+(i+1)]:['استنوا، فيه شاهدة!','pillow']))});
+  c.a.forEach((a,j)=>views[`r${i}${j}`]=()=>draw(J,court(a[2],c.ex,k),`«${a[0]}»`,a[1],i<3?['وإيه كمان؟','q'+(i+1)]:['استنوا، فيه شاهدة!','pillow']))});
 const cairo=new Intl.DateTimeFormat('ar-EG',{hour:'numeric',minute:'2-digit',timeZone:'Africa/Cairo'});function tick(){$('clock').textContent=cairo.format(new Date())}setInterval(tick,15000);
 function go(k){cur=k;const m=k.match(/^[qr](\d)/);
-  $('file').textContent=m?`التهمة ${'١٢٣٤'[m[1]]} من ٤`:k[0]=='p'?'شاهدة مفاجأة':/start|run/.test(k)?'جلسة طارئة':k=='end'?'الحكم':'النهاية السعيدة';
+  $('file').textContent=m?`التهمة ${'١٢٣٤'[m[1]]} من ٤`:k[0]=='p'?'شاهدة مفاجأة':/start|run/.test(k)?'ملف آسية':k=='end'?'الحكم':'النهاية السعيدة';
   tick();views[k]();scrollTo(0,0)}
 go('start');
 }
